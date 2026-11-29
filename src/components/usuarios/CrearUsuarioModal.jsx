@@ -140,24 +140,26 @@ export function CrearUsuarioModal({ isOpen, onOpenChange, rolFijo }) {
           >
             <form noValidate onSubmit={handleSubmit(onSubmit)}>
               <Modal.Header className="border-b border-hierro-800">
-                <Modal.Icon className="text-azul-500">
-                  <IconUserPlus size={22} />
-                </Modal.Icon>
+                <div className="flex items-center gap-3">
+                  <Modal.Icon className="text-azul-500">
+                    <IconUserPlus size={24} />
+                  </Modal.Icon>
 
-                <div>
-                  <Modal.Heading
-                    id="crear-usuario-titulo"
-                    className="font-titulos text-xl tracking-[0.08em] text-hueso uppercase"
-                  >
-                    Crear nuevo usuario
-                  </Modal.Heading>
+                  <div>
+                    <Modal.Heading
+                      id="crear-usuario-titulo"
+                      className="font-titulos text-xl tracking-[0.08em] text-hueso uppercase"
+                    >
+                      Crear nuevo usuario
+                    </Modal.Heading>
 
-                  <p
-                    id="crear-usuario-descripcion"
-                    className="mt-1 text-sm text-hierro-400"
-                  >
-                    Completá los datos para registrar un nuevo usuario.
-                  </p>
+                    <p
+                      id="crear-usuario-descripcion"
+                      className="mt-1 text-sm text-hierro-400"
+                    >
+                      Completá los datos para registrar un nuevo usuario.
+                    </p>
+                  </div>
                 </div>
               </Modal.Header>
 

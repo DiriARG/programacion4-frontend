@@ -129,24 +129,26 @@ export function CrearPlanModal({ isOpen, onOpenChange }) {
               className="flex min-h-0 flex-1 flex-col"
             >
               <Modal.Header className="border-b border-hierro-800">
-                <Modal.Icon className="text-azul-500">
-                  <IconPlus size={22} />
-                </Modal.Icon>
+                <div className="flex items-center gap-3">
+                  <Modal.Icon className="text-azul-500">
+                    <IconPlus size={24} />
+                  </Modal.Icon>
 
-                <div>
-                  <Modal.Heading
-                    id="crear-plan-titulo"
-                    className="font-titulos text-xl tracking-[0.08em] text-hueso uppercase"
-                  >
-                    Crear nuevo plan
-                  </Modal.Heading>
+                  <div>
+                    <Modal.Heading
+                      id="crear-plan-titulo"
+                      className="font-titulos text-xl tracking-[0.08em] text-hueso uppercase"
+                    >
+                      Crear nuevo plan
+                    </Modal.Heading>
 
-                  <p
-                    id="crear-plan-descripcion"
-                    className="mt-1 text-sm text-hierro-400"
-                  >
-                    Completá los datos para registrar un nuevo plan.
-                  </p>
+                    <p
+                      id="crear-plan-descripcion"
+                      className="mt-1 text-sm text-hierro-400"
+                    >
+                      Completá los datos para registrar un nuevo plan.
+                    </p>
+                  </div>
                 </div>
               </Modal.Header>
 

@@ -130,24 +130,26 @@ export function ModificarPlanModal({ isOpen, onOpenChange, plan }) {
               className="flex min-h-0 flex-1 flex-col"
             >
               <Modal.Header className="border-b border-hierro-800">
-                <Modal.Icon className="text-azul-500">
-                  <IconPencil size={22} />
-                </Modal.Icon>
+                <div className="flex items-center gap-3">
+                  <Modal.Icon className="text-azul-500">
+                    <IconPencil size={24} />
+                  </Modal.Icon>
 
-                <div>
-                  <Modal.Heading
-                    id="modificar-plan-titulo"
-                    className="font-titulos text-xl tracking-[0.08em] text-hueso uppercase"
-                  >
-                    Modificar plan
-                  </Modal.Heading>
+                  <div>
+                    <Modal.Heading
+                      id="modificar-plan-titulo"
+                      className="font-titulos text-xl tracking-[0.08em] text-hueso uppercase"
+                    >
+                      Modificar plan
+                    </Modal.Heading>
 
-                  <p
-                    id="modificar-plan-descripcion"
-                    className="mt-1 text-sm text-hierro-400"
-                  >
-                    Modificá los datos del plan seleccionado.
-                  </p>
+                    <p
+                      id="modificar-plan-descripcion"
+                      className="mt-1 text-sm text-hierro-400"
+                    >
+                      Modificá los datos del plan seleccionado.
+                    </p>
+                  </div>
                 </div>
               </Modal.Header>
 

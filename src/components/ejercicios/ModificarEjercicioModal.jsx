@@ -267,24 +267,26 @@ export function ModificarEjercicioModal({ isOpen, onOpenChange, ejercicio }) {
               className="flex min-h-0 flex-1 flex-col"
             >
               <Modal.Header className="border-b border-hierro-800">
-                <Modal.Icon className="text-azul-500">
-                  <IconPencil size={22} />
-                </Modal.Icon>
+                <div className="flex items-center gap-3">
+                  <Modal.Icon className="text-azul-500">
+                    <IconPencil size={24} />
+                  </Modal.Icon>
 
-                <div>
-                  <Modal.Heading
-                    id="modificar-ejercicio-titulo"
-                    className="font-titulos text-xl tracking-[0.08em] text-hueso uppercase"
-                  >
-                    Modificar ejercicio
-                  </Modal.Heading>
+                  <div>
+                    <Modal.Heading
+                      id="modificar-ejercicio-titulo"
+                      className="font-titulos text-xl tracking-[0.08em] text-hueso uppercase"
+                    >
+                      Modificar ejercicio
+                    </Modal.Heading>
 
-                  <p
-                    id="modificar-ejercicio-descripcion"
-                    className="mt-1 text-sm text-hierro-400"
-                  >
-                    Modificá los datos del ejercicio seleccionado.
-                  </p>
+                    <p
+                      id="modificar-ejercicio-descripcion"
+                      className="mt-1 text-sm text-hierro-400"
+                    >
+                      Modificá los datos del ejercicio seleccionado.
+                    </p>
+                  </div>
                 </div>
               </Modal.Header>
 

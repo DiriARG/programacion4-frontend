@@ -135,28 +135,30 @@ export function InscribirAlumnoModal({ isOpen, onOpenChange, turno }) {
           >
             <form noValidate onSubmit={handleSubmit(onSubmit)}>
               <Modal.Header className="border-b border-hierro-800">
-                <Modal.Icon className="text-azul-500">
-                  <IconUserPlus size={22} />
-                </Modal.Icon>
+                <div className="flex items-center gap-3">
+                  <Modal.Icon className="text-azul-500">
+                    <IconUserPlus size={24} />
+                  </Modal.Icon>
 
-                <div>
-                  <Modal.Heading
-                    id="inscribir-alumno-titulo"
-                    className="font-titulos text-xl tracking-[0.08em] text-hueso uppercase"
-                  >
-                    Inscribir alumno
-                  </Modal.Heading>
+                  <div>
+                    <Modal.Heading
+                      id="inscribir-alumno-titulo"
+                      className="font-titulos text-xl tracking-[0.08em] text-hueso uppercase"
+                    >
+                      Inscribir alumno
+                    </Modal.Heading>
 
-                  <p
-                    id="inscribir-alumno-descripcion"
-                    className="mt-1 text-sm text-hierro-400"
-                  >
-                    Seleccioná un alumno para inscribirlo en{" "}
-                    <span className="font-medium text-hierro-200">
-                      {turno.nombreClase}
-                    </span>
-                    .
-                  </p>
+                    <p
+                      id="inscribir-alumno-descripcion"
+                      className="mt-1 text-sm text-hierro-400"
+                    >
+                      Seleccioná un alumno para inscribirlo en{" "}
+                      <span className="font-medium text-hierro-200">
+                        {turno.nombreClase}
+                      </span>
+                      .
+                    </p>
+                  </div>
                 </div>
               </Modal.Header>
 

@@ -235,24 +235,26 @@ export function CrearRutinaModal({ isOpen, onOpenChange }) {
               className="flex min-h-0 flex-1 flex-col"
             >
               <Modal.Header className="border-b border-hierro-800">
-                <Modal.Icon className="text-azul-500">
-                  <IconDumbbell size={22} />
-                </Modal.Icon>
+                <div className="flex items-center gap-3">
+                  <Modal.Icon className="text-azul-500">
+                    <IconDumbbell size={24} />
+                  </Modal.Icon>
 
-                <div>
-                  <Modal.Heading
-                    id="crear-rutina-titulo"
-                    className="font-titulos text-xl tracking-[0.08em] text-hueso uppercase"
-                  >
-                    Crear rutina
-                  </Modal.Heading>
+                  <div>
+                    <Modal.Heading
+                      id="crear-rutina-titulo"
+                      className="font-titulos text-xl tracking-[0.08em] text-hueso uppercase"
+                    >
+                      Crear rutina
+                    </Modal.Heading>
 
-                  <p
-                    id="crear-rutina-descripcion"
-                    className="mt-1 text-sm text-hierro-400"
-                  >
-                    Completá los datos y agregá los ejercicios de la rutina.
-                  </p>
+                    <p
+                      id="crear-rutina-descripcion"
+                      className="mt-1 text-sm text-hierro-400"
+                    >
+                      Completá los datos y agregá los ejercicios de la rutina.
+                    </p>
+                  </div>
                 </div>
               </Modal.Header>
 

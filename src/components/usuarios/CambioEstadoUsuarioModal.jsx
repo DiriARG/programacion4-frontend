@@ -67,20 +67,26 @@ export function CambioEstadoUsuarioModal({
             className="border border-hierro-700 bg-hierro-900"
           >
             <AlertDialog.Header>
-              <AlertDialog.Icon status={estaDesactivando ? "danger" : "success"}>
-                {estaDesactivando ? (
-                  <IconAlertTriangle size={22} />
-                ) : (
-                  <IconCircleCheck size={22} />
-                )}
-              </AlertDialog.Icon>
+              <div className="flex items-center gap-3">
+                <AlertDialog.Icon
+                  status={estaDesactivando ? "danger" : "success"}
+                >
+                  {estaDesactivando ? (
+                    <IconAlertTriangle size={24} />
+                  ) : (
+                    <IconCircleCheck size={24} />
+                  )}
+                </AlertDialog.Icon>
 
-              <AlertDialog.Heading
-                id="cambio-estado-usuario-titulo"
-                className="font-titulos text-xl tracking-[0.08em] text-hueso uppercase"
-              >
-                {estaDesactivando ? "Desactivar usuario" : "Reactivar usuario"}
-              </AlertDialog.Heading>
+                <AlertDialog.Heading
+                  id="cambio-estado-usuario-titulo"
+                  className="font-titulos text-xl tracking-[0.08em] text-hueso uppercase"
+                >
+                  {estaDesactivando
+                    ? "Desactivar usuario"
+                    : "Reactivar usuario"}
+                </AlertDialog.Heading>
+              </div>
             </AlertDialog.Header>
 
             <AlertDialog.Body

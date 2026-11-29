@@ -128,25 +128,27 @@ export function RenovarFichaMedicaModal({ isOpen, onOpenChange, ficha }) {
               className="flex min-h-0 flex-1 flex-col"
             >
               <Modal.Header className="border-b border-hierro-800">
-                <Modal.Icon className="text-azul-500">
-                  <IconRefresh size={22} />
-                </Modal.Icon>
+                <div className="flex items-center gap-3">
+                  <Modal.Icon className="text-azul-500">
+                    <IconRefresh size={24} />
+                  </Modal.Icon>
 
-                <div>
-                  <Modal.Heading
-                    id="renovar-ficha-medica-titulo"
-                    className="font-titulos text-xl tracking-[0.08em] text-hueso uppercase"
-                  >
-                    Renovar ficha médica
-                  </Modal.Heading>
+                  <div>
+                    <Modal.Heading
+                      id="renovar-ficha-medica-titulo"
+                      className="font-titulos text-xl tracking-[0.08em] text-hueso uppercase"
+                    >
+                      Renovar ficha médica
+                    </Modal.Heading>
 
-                  <p
-                    id="renovar-ficha-medica-descripcion"
-                    className="mt-1 text-sm text-hierro-400"
-                  >
-                    Reemplazá el certificado y actualizá los datos de la ficha
-                    existente.
-                  </p>
+                    <p
+                      id="renovar-ficha-medica-descripcion"
+                      className="mt-1 text-sm text-hierro-400"
+                    >
+                      Reemplazá el certificado y actualizá los datos de la ficha
+                      existente.
+                    </p>
+                  </div>
                 </div>
               </Modal.Header>
 
