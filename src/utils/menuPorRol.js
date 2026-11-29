@@ -39,6 +39,11 @@ export const menuPorRol = {
       etiqueta: "Asistencias",
       ruta: "/asistencias",
     },
+    {
+      clave: "fichas-medicas",
+      etiqueta: "Fichas médicas",
+      ruta: "/fichas-medicas",
+    },
   ],
 
   ADMIN_GENERAL: [
