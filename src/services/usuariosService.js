@@ -1,5 +1,12 @@
 import { api } from "./api";
 
+const crearParametrosConsulta = (filtros = {}) =>
+  Object.fromEntries(
+    Object.entries(filtros).filter(
+      ([, valor]) => valor !== "" && valor !== null && valor !== undefined,
+    ),
+  );
+
 export const usuariosService = {
   crearAlumno: (data) =>
     api.post("/api/usuarios/alumnos", data).then((res) => res.data),
@@ -10,20 +17,32 @@ export const usuariosService = {
   crearAdminGestion: (data) =>
     api.post("/api/usuarios/admin-gestion", data).then((res) => res.data),
 
-  consultarAlumnos: () =>
-    api.get("/api/usuarios/alumnos").then((res) => res.data),
-  
+  consultarAlumnos: (filtros) =>
+    api
+      .get("/api/usuarios/alumnos", {
+        params: crearParametrosConsulta(filtros),
+      })
+      .then((res) => res.data),
+
   consultarAlumnosActivos: () =>
     api.get("/api/usuarios/alumnos/activos").then((res) => res.data),
 
-  consultarProfesores: () =>
-    api.get("/api/usuarios/profesores").then((res) => res.data),
+  consultarProfesores: (filtros) =>
+    api
+      .get("/api/usuarios/profesores", {
+        params: crearParametrosConsulta(filtros),
+      })
+      .then((res) => res.data),
 
   consultarProfesoresActivos: () =>
     api.get("/api/usuarios/profesores/activos").then((res) => res.data),
 
-  consultarAdministradoresGestion: () =>
-    api.get("/api/usuarios/admin-gestion").then((res) => res.data),
+  consultarAdministradoresGestion: (filtros) =>
+    api
+      .get("/api/usuarios/admin-gestion", {
+        params: crearParametrosConsulta(filtros),
+      })
+      .then((res) => res.data),
 
   modificarAlumno: (id, data) =>
     api.put(`/api/usuarios/alumnos/${id}`, data).then((res) => res.data),

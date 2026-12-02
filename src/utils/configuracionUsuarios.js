@@ -9,6 +9,8 @@ export const crearUsuarioPorRol = {
 export const configuracionUsuarios = {
   alumnos: {
     titulo: "Alumnos",
+    descripcion:
+      "Consultá los alumnos registrados, sus datos de contacto y su estado de actividad.",
     consultar: usuariosService.consultarAlumnos,
     modificar: usuariosService.modificarAlumno,
     desactivar: usuariosService.desactivarAlumno,
@@ -18,6 +20,8 @@ export const configuracionUsuarios = {
 
   profesores: {
     titulo: "Profesores",
+    descripcion:
+      "Consultá los profesores registrados, sus datos de contacto y su estado de actividad.",
     consultar: usuariosService.consultarProfesores,
     modificar: usuariosService.modificarProfesor,
     desactivar: usuariosService.desactivarProfesor,
@@ -27,6 +31,8 @@ export const configuracionUsuarios = {
 
   "admin-gestion": {
     titulo: "Administradores de gestión",
+    descripcion:
+      "Consultá los administradores de gestión registrados, sus datos de contacto y su estado de actividad.",
     consultar: usuariosService.consultarAdministradoresGestion,
     modificar: usuariosService.modificarAdminGestion,
     desactivar: usuariosService.desactivarAdminGestion,
