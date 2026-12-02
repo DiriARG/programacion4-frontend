@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import {
   Button,
   Chip,
@@ -15,24 +14,23 @@ import {
 } from "@tabler/icons-react";
 import { formatearMoneda } from "../../utils/formatearMoneda";
 
-const planesPorPagina = 10;
+export function TablaPlanes({
+  planes = [],
+  paginaActual = 0,
+  totalPaginas = 0,
+  totalElementos = 0,
+  registrosPorPagina = 10,
+  onCambiarPagina,
+  onModificar,
+  onCambiarEstado,
+}) {
+  const indiceInicial =
+    totalElementos === 0 ? 0 : paginaActual * registrosPorPagina + 1;
 
-export function TablaPlanes({ planes = [], onModificar, onCambiarEstado }) {
-  const [paginaActual, setPaginaActual] = useState(1);
-
-  const cantidadPaginas = Math.ceil(planes.length / planesPorPagina);
-
-  useEffect(() => {
-    setPaginaActual((pagina) => Math.min(pagina, Math.max(cantidadPaginas, 1)));
-  }, [cantidadPaginas]);
-
-  const indiceInicial = (paginaActual - 1) * planesPorPagina;
-  const indiceFinal = indiceInicial + planesPorPagina;
-
-  const planesVisibles = planes.slice(indiceInicial, indiceFinal);
-
-  const primerPlan = planes.length === 0 ? 0 : indiceInicial + 1;
-  const ultimoPlan = Math.min(indiceFinal, planes.length);
+  const indiceFinal = Math.min(
+    (paginaActual + 1) * registrosPorPagina,
+    totalElementos,
+  );
 
   return (
     <Table>
@@ -48,10 +46,10 @@ export function TablaPlanes({ planes = [], onModificar, onCambiarEstado }) {
           </Table.Header>
 
           <Table.Body
-            items={planesVisibles}
+            items={planes}
             renderEmptyState={() => (
               <p className="py-6 text-center text-sm text-hierro-400">
-                No hay planes para mostrar.
+                No hay planes que coincidan con los filtros.
               </p>
             )}
           >
@@ -91,6 +89,7 @@ export function TablaPlanes({ planes = [], onModificar, onCambiarEstado }) {
                     {plan.activo ? "Activo" : "Inactivo"}
                   </Chip>
                 </Table.Cell>
+
                 <Table.Cell>
                   <Dropdown>
                     <Button
@@ -118,6 +117,7 @@ export function TablaPlanes({ planes = [], onModificar, onCambiarEstado }) {
                           <IconPencil size={16} />
                           <Label>Modificar</Label>
                         </Dropdown.Item>
+
                         {plan.activo ? (
                           <Dropdown.Item id="desactivar" textValue="Desactivar">
                             <IconBan size={16} />
@@ -139,48 +139,45 @@ export function TablaPlanes({ planes = [], onModificar, onCambiarEstado }) {
         </Table.Content>
       </Table.ScrollContainer>
 
-      {cantidadPaginas > 1 ? (
+      {totalPaginas > 1 ? (
         <Table.Footer className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <Pagination>
             <Pagination.Summary>
-              Mostrando {primerPlan}-{ultimoPlan} de {planes.length} planes
+              Mostrando {indiceInicial}-{indiceFinal} de {totalElementos} planes
             </Pagination.Summary>
 
             <Pagination.Content>
               <Pagination.Item>
                 <Pagination.Previous
                   aria-label="Página anterior"
-                  isDisabled={paginaActual === 1}
-                  onPress={() =>
-                    setPaginaActual((pagina) => Math.max(1, pagina - 1))
-                  }
+                  isDisabled={paginaActual === 0}
+                  onPress={() => onCambiarPagina(Math.max(0, paginaActual - 1))}
                 >
                   <Pagination.PreviousIcon />
                 </Pagination.Previous>
               </Pagination.Item>
 
-              {Array.from(
-                { length: cantidadPaginas },
-                (_, indice) => indice + 1,
-              ).map((pagina) => (
-                <Pagination.Item key={pagina}>
-                  <Pagination.Link
-                    aria-label={`Página ${pagina}`}
-                    isActive={paginaActual === pagina}
-                    onPress={() => setPaginaActual(pagina)}
-                  >
-                    {pagina}
-                  </Pagination.Link>
-                </Pagination.Item>
-              ))}
+              {Array.from({ length: totalPaginas }, (_, indice) => indice).map(
+                (pagina) => (
+                  <Pagination.Item key={pagina}>
+                    <Pagination.Link
+                      aria-label={`Página ${pagina + 1}`}
+                      isActive={paginaActual === pagina}
+                      onPress={() => onCambiarPagina(pagina)}
+                    >
+                      {pagina + 1}
+                    </Pagination.Link>
+                  </Pagination.Item>
+                ),
+              )}
 
               <Pagination.Item>
                 <Pagination.Next
                   aria-label="Página siguiente"
-                  isDisabled={paginaActual === cantidadPaginas}
+                  isDisabled={paginaActual === totalPaginas - 1}
                   onPress={() =>
-                    setPaginaActual((pagina) =>
-                      Math.min(cantidadPaginas, pagina + 1),
+                    onCambiarPagina(
+                      Math.min(totalPaginas - 1, paginaActual + 1),
                     )
                   }
                 >

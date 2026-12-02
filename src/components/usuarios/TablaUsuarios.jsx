@@ -119,6 +119,7 @@ export function TablaUsuarios({
         </Table.Content>
       </Table.ScrollContainer>
 
+      {/* La paginación solo aparece cuando hay más de una página. */}
       {totalPaginas > 1 ? (
         <Table.Footer className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <Pagination>
@@ -138,6 +139,7 @@ export function TablaUsuarios({
                 </Pagination.Previous>
               </Pagination.Item>
 
+              {/* Genera los números de las páginas disponibles y crea un control de paginación para cada una. */}
               {Array.from({ length: totalPaginas }, (_, indice) => indice).map(
                 (pagina) => (
                   <Pagination.Item key={pagina}>
