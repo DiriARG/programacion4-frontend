@@ -193,7 +193,10 @@ export function DetalleTurnoModal({
                       </div>
 
                       {turno.alumnos?.length ? (
-                        <Table>
+                        /* La key cambia cuando se modifica el estado del turno, haciendo que React reconstruya la tabla. Así HeroUI actualiza su estructura interna de columnas y celdas, evitando inconsistencias al mostrar u ocultar la acción de quitar alumnos. */
+                        <Table
+                          key={turno.activo ? "turno-activo" : "turno-inactivo"}
+                        >
                           <Table.ScrollContainer>
                             <Table.Content aria-label="Alumnos inscriptos al turno">
                               <Table.Header>
@@ -203,9 +206,7 @@ export function DetalleTurnoModal({
 
                                 <Table.Column>DNI</Table.Column>
 
-                                {turno.activo ? (
-                                  <Table.Column>Acción</Table.Column>
-                                ) : null}
+                                <Table.Column>Acción</Table.Column>
                               </Table.Header>
 
                               <Table.Body items={turno.alumnos}>
@@ -217,8 +218,8 @@ export function DetalleTurnoModal({
 
                                     <Table.Cell>{alumno.dni}</Table.Cell>
 
-                                    {turno.activo ? (
-                                      <Table.Cell>
+                                    <Table.Cell>
+                                      {turno.activo ? (
                                         <Button
                                           type="button"
                                           variant="ghost"
@@ -233,8 +234,12 @@ export function DetalleTurnoModal({
                                           <IconUserMinus size={16} />
                                           Quitar
                                         </Button>
-                                      </Table.Cell>
-                                    ) : null}
+                                      ) : (
+                                        <span className="text-hierro-500">
+                                          —
+                                        </span>
+                                      )}
+                                    </Table.Cell>
                                   </Table.Row>
                                 )}
                               </Table.Body>
