@@ -37,6 +37,9 @@ export const usuariosService = {
   consultarProfesoresActivos: () =>
     api.get("/api/usuarios/profesores/activos").then((res) => res.data),
 
+  consultarProfesoresConTurnos: () =>
+    api.get("/api/usuarios/profesores/con-turnos").then((res) => res.data),
+
   consultarAdministradoresGestion: (filtros) =>
     api
       .get("/api/usuarios/admin-gestion", {

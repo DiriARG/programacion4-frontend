@@ -69,9 +69,18 @@ export function ModificarTurnoModal({ isOpen, onOpenChange, turno }) {
   const mutation = useMutation({
     mutationFn: (data) => turnosService.modificarTurno(turno.id, data),
 
-    onSuccess: (turnoModificado) => {
+    onSuccess: (turnoModificado, datosEnviados) => {
       queryClient.invalidateQueries({ queryKey: ["turnos"] });
       queryClient.invalidateQueries({ queryKey: ["turno", turno.id] });
+
+      /* Se compara el profesor enviado desde el formulario (datosEnviados) con el que tenía originalmente el turno (turno). 
+      Se convierten ambos ID a string porque uno puede ser number y el otro string, aunque representen el mismo ID.
+      Solo se invalida la consulta si realmente cambió el profesor, evitando una consulta adicional cuando se modifican otros datos del turno. */
+      if (String(datosEnviados.profesorId) !== String(turno.profesorId)) {
+        queryClient.invalidateQueries({
+          queryKey: ["profesores", "con-turnos"],
+        });
+      }
 
       toast.success("Turno modificado", {
         description: `Se actualizaron correctamente los datos del turno "${turnoModificado.nombreClase}".`,

@@ -69,6 +69,11 @@ export function CrearTurnoModal({ isOpen, onOpenChange }) {
         queryKey: ["turnos"],
       });
 
+      // Actualiza a los profes que aparecen en el filtro (profesores que tengan por lo menos un turno), ya que el nuevo turno puede incorporar a un profesor que antes no tenía ningún turno asignado.
+      queryClient.invalidateQueries({
+        queryKey: ["profesores", "con-turnos"],
+      });
+
       toast.success("Turno creado", {
         description: `Se creó correctamente el turno "${turnoCreado.nombreClase}".`,
       });
