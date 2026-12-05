@@ -45,7 +45,7 @@ export function PaginaAsistencias() {
   );
 
   const {
-    data: turnosDisponibles = [],
+    data: turnosRespuesta,
     isPending: turnosPendientes,
     isError: turnosError,
   } = useQuery({
@@ -53,10 +53,13 @@ export function PaginaAsistencias() {
     queryFn:
       rol === "PROFESOR"
         ? turnosService.consultarTurnosProfesor
-        : turnosService.consultarTurnos,
-    // Solo se necesita consultar los turnos cuando se selecciona esa modalidad.
+        : () => turnosService.consultarTurnos({ page: 0, size: 100 }),
     enabled: rolPermitido && filtrosFormulario.modalidad === "CON_TURNO",
   });
+
+  const turnosDisponibles = Array.isArray(turnosRespuesta)
+    ? turnosRespuesta
+    : (turnosRespuesta?.content ?? []);
 
   const {
     data: historialPaginado,

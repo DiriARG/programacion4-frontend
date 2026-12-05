@@ -3,13 +3,16 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  Autocomplete,
   Button,
   FieldError,
   Label,
   ListBox,
   Modal,
+  SearchField,
   Select,
   Spinner,
+  useFilter,
 } from "@heroui/react";
 import { IconCalendarPlus } from "@tabler/icons-react";
 import { toast } from "sonner";
@@ -36,7 +39,7 @@ const obtenerValoresIniciales = () => {
   const minutos = String(ahora.getMinutes()).padStart(2, "0");
 
   return {
-    alumnoId: "",
+    alumnoIds: [],
     turnoId: "LIBRE",
     fecha: `${anio}-${mes}-${dia}`,
     hora: `${horas}:${minutos}`,
@@ -46,6 +49,7 @@ const obtenerValoresIniciales = () => {
 export function RegistrarAsistenciaModal({ isOpen, onOpenChange }) {
   const { rol } = useAutenticacion();
   const queryClient = useQueryClient();
+  const { contains } = useFilter({ sensitivity: "base" });
 
   const {
     handleSubmit,
@@ -71,7 +75,7 @@ export function RegistrarAsistenciaModal({ isOpen, onOpenChange }) {
   });
 
   const {
-    data: turnos = [],
+    data: turnosRespuesta,
     isPending: turnosPendientes,
     isError: turnosError,
   } = useQuery({
@@ -79,9 +83,18 @@ export function RegistrarAsistenciaModal({ isOpen, onOpenChange }) {
     queryFn:
       rol === "PROFESOR"
         ? turnosService.consultarTurnosProfesor
-        : turnosService.consultarTurnos,
+        : // El endpoint administrativo devuelve una respuesta paginada, por eso se especifica el page y el size.
+          () => turnosService.consultarTurnos({ page: 0, size: 100 }),
     enabled: isOpen,
   });
+
+  /* Acá se normalizan ambas respuestas para trabajar siempre con un arreglo (array):
+  El profe recibe directamente una lista, mientras que los admins reciben un objeto paginado del cual se extraen los registros del content. 
+  Si todavía no hay datos o content no existe, se utiliza un arreglo vacío.
+  Array.isArray es un método nativo de js que comprueba si el valor es un arreglo. */
+  const turnos = Array.isArray(turnosRespuesta)
+    ? turnosRespuesta
+    : (turnosRespuesta?.content ?? []);
 
   const turnosActivos = turnos.filter((turno) => turno.activo === true);
 
@@ -94,12 +107,21 @@ export function RegistrarAsistenciaModal({ isOpen, onOpenChange }) {
   const mutation = useMutation({
     mutationFn: (data) => asistenciasService.registrarAsistencia(data),
 
-    onSuccess: async (asistenciaCreada) => {
+    onSuccess: async (asistenciasCreadas) => {
       queryClient.invalidateQueries({ queryKey: ["asistencias"] });
 
-      toast.success("Asistencia registrada", {
-        description: `Se registró correctamente la asistencia de ${asistenciaCreada.alumnoNombre} ${asistenciaCreada.alumnoApellido}.`,
-      });
+      const cantidad = asistenciasCreadas.length;
+
+      const descripcion =
+        cantidad === 1
+          ? `Se registró correctamente la asistencia de ${asistenciasCreadas[0].alumnoNombre} ${asistenciasCreadas[0].alumnoApellido}.`
+          : `Se registraron correctamente ${cantidad} asistencias.`;
+
+      toast.success(
+        cantidad === 1 ? "Asistencia registrada" : "Asistencias registradas",
+        { description: descripcion },
+      );
+
       reset(obtenerValoresIniciales());
       onOpenChange(false);
     },
@@ -164,14 +186,15 @@ export function RegistrarAsistenciaModal({ isOpen, onOpenChange }) {
                       id="registrar-asistencia-titulo"
                       className="font-titulos text-xl tracking-[0.08em] text-hueso uppercase"
                     >
-                      Registrar asistencia
+                      Registrar asistencias
                     </Modal.Heading>
 
                     <p
                       id="registrar-asistencia-descripcion"
                       className="mt-1 text-sm text-hierro-400"
                     >
-                      Completá los datos de la asistencia que querés registrar.
+                      Seleccioná uno o más alumnos y completá los datos comunes
+                      de sus asistencias.
                     </p>
                   </div>
                 </div>
@@ -180,12 +203,13 @@ export function RegistrarAsistenciaModal({ isOpen, onOpenChange }) {
               <Modal.Body className="max-h-[60vh] overflow-y-auto py-6">
                 <div className="space-y-5">
                   <Controller
-                    name="alumnoId"
+                    name="alumnoIds"
                     control={control}
                     render={({ field }) => (
-                      <Select
+                      <Autocomplete
                         className="w-full"
                         variant="secondary"
+                        selectionMode="multiple"
                         placeholder={
                           alumnosPendientes
                             ? "Cargando alumnos..."
@@ -193,14 +217,18 @@ export function RegistrarAsistenciaModal({ isOpen, onOpenChange }) {
                               ? "No se pudieron cargar los alumnos"
                               : alumnos.length === 0
                                 ? "No hay alumnos activos"
-                                : "Seleccioná un alumno"
+                                : "Seleccioná uno o más alumnos"
                         }
                         name={field.name}
-                        value={field.value || null}
-                        onChange={(valor) => field.onChange(valor ?? "")}
+                        value={field.value}
+                        onChange={(valores) =>
+                          field.onChange(
+                            Array.isArray(valores) ? valores.map(String) : [],
+                          )
+                        }
                         onBlur={field.onBlur}
                         isRequired
-                        isInvalid={Boolean(errors.alumnoId)}
+                        isInvalid={Boolean(errors.alumnoIds)}
                         isDisabled={
                           mutation.isPending ||
                           alumnosPendientes ||
@@ -209,40 +237,62 @@ export function RegistrarAsistenciaModal({ isOpen, onOpenChange }) {
                         }
                       >
                         <Label className="font-titulos text-xs tracking-[0.2em] text-hierro-200 uppercase">
-                          Alumno
+                          Alumnos
                         </Label>
 
-                        <Select.Trigger>
-                          <Select.Value />
-                          <Select.Indicator />
-                        </Select.Trigger>
+                        <Autocomplete.Trigger>
+                          <Autocomplete.Value>
+                            {({ isPlaceholder, defaultChildren }) =>
+                              isPlaceholder
+                                ? defaultChildren
+                                : `${field.value.length} ${
+                                    field.value.length === 1
+                                      ? "alumno seleccionado"
+                                      : "alumnos seleccionados"
+                                  }`
+                            }
+                          </Autocomplete.Value>
 
-                        <Select.Popover>
-                          <ListBox>
-                            {alumnos.map((alumno) => {
-                              const nombreCompleto = `${alumno.nombre} ${alumno.apellido}`;
+                          <Autocomplete.ClearButton />
+                          <Autocomplete.Indicator />
+                        </Autocomplete.Trigger>
 
-                              const textoAlumno = alumno.dni
-                                ? `${nombreCompleto} · DNI ${alumno.dni}`
-                                : nombreCompleto;
+                        <Autocomplete.Popover>
+                          <Autocomplete.Filter filter={contains}>
+                            <SearchField aria-label="Buscar alumnos por nombre, apellido o DNI">
+                              <SearchField.Group>
+                                <SearchField.SearchIcon />
+                                <SearchField.Input placeholder="Buscar por nombre, apellido o DNI..." />
+                              </SearchField.Group>
+                            </SearchField>
 
-                              return (
-                                <ListBox.Item
-                                  key={alumno.id}
-                                  id={String(alumno.id)}
-                                  textValue={textoAlumno}
-                                >
-                                  {textoAlumno}
-                                </ListBox.Item>
-                              );
-                            })}
-                          </ListBox>
-                        </Select.Popover>
+                            <ListBox>
+                              {alumnos.map((alumno) => {
+                                const nombreCompleto = `${alumno.nombre} ${alumno.apellido}`;
 
-                        {errors.alumnoId ? (
-                          <FieldError>{errors.alumnoId.message}</FieldError>
+                                const textoAlumno = alumno.dni
+                                  ? `${nombreCompleto} · DNI ${alumno.dni}`
+                                  : nombreCompleto;
+
+                                return (
+                                  <ListBox.Item
+                                    key={alumno.id}
+                                    id={String(alumno.id)}
+                                    textValue={textoAlumno}
+                                  >
+                                    {textoAlumno}
+                                    <ListBox.ItemIndicator />
+                                  </ListBox.Item>
+                                );
+                              })}
+                            </ListBox>
+                          </Autocomplete.Filter>
+                        </Autocomplete.Popover>
+
+                        {errors.alumnoIds ? (
+                          <FieldError>{errors.alumnoIds.message}</FieldError>
                         ) : null}
-                      </Select>
+                      </Autocomplete>
                     )}
                   />
 
@@ -423,7 +473,7 @@ export function RegistrarAsistenciaModal({ isOpen, onOpenChange }) {
                       Registrando...
                     </>
                   ) : (
-                    "Registrar asistencia"
+                    "Registrar asistencias"
                   )}
                 </Button>
               </Modal.Footer>
