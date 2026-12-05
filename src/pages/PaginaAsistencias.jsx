@@ -54,6 +54,7 @@ export function PaginaAsistencias() {
       rol === "PROFESOR"
         ? turnosService.consultarTurnosProfesor
         : () => turnosService.consultarTurnos({ page: 0, size: 100 }),
+    // Solo se necesita consultar los turnos cuando se selecciona esa modalidad.    
     enabled: rolPermitido && filtrosFormulario.modalidad === "CON_TURNO",
   });
 
