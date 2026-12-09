@@ -9,7 +9,8 @@ import {
 
 export function SelectorAlumnoRutina({
   alumnos = [],
-  value,
+  // Recibe un arreglo con los IDs (como string) de los alumnos activos seleccionados.
+  value = [],
   onChange,
   onBlur,
   error,
@@ -18,16 +19,20 @@ export function SelectorAlumnoRutina({
   isDisabled = false,
   onRetry,
 }) {
-  // Proporciona una función de búsqueda que encuentra coincidencias sin distignuir entre mayúsculas, minúsculas ni acentros (Se utiliza en el Autocomplete).
+  // Proporciona una función de búsqueda que encuentra coincidencias sin distinguir entre mayúsculas, minúsculas ni acentros (se utiliza en el Autocomplete).
   const { contains } = useFilter({ sensitivity: "base" });
 
   const sinAlumnos = alumnos.length === 0;
+  /* El Autocomplete en modo múltiple necesita recibir siempre un arreglo.
+  Si value todavía no esta inicializado o no tiene el formato esperado, se utiliza un arreglo vacío para evitar errores al mostrar las selecciones. */
+  const alumnosSeleccionados = Array.isArray(value) ? value : [];
 
   return (
     <div className="space-y-2">
       <Autocomplete
         className="w-full"
         variant="secondary"
+        selectionMode="multiple"
         placeholder={
           isPending
             ? "Cargando alumnos..."
@@ -37,22 +42,30 @@ export function SelectorAlumnoRutina({
                 ? "No hay alumnos activos"
                 : "Buscá por nombre, apellido o DNI"
         }
-        name="alumnoId"
-        value={value || null}
-        onChange={(valor) => onChange(valor ? String(valor) : "")}
+        name="alumnoIds"
+        value={alumnosSeleccionados}
+        onChange={(valores) =>
+          onChange(Array.isArray(valores) ? valores.map(String) : [])
+        }
         onBlur={onBlur}
         isRequired
         isInvalid={Boolean(error)}
         isDisabled={isDisabled || isPending || isError || sinAlumnos}
       >
         <Label className="font-titulos text-xs tracking-[0.2em] text-hierro-200 uppercase">
-          Alumno
+          Alumnos
         </Label>
 
         <Autocomplete.Trigger>
           <Autocomplete.Value>
-            {({ isPlaceholder, selectedText, defaultChildren }) =>
-              isPlaceholder ? defaultChildren : selectedText
+            {({ isPlaceholder, defaultChildren }) =>
+              isPlaceholder
+                ? defaultChildren
+                : `${alumnosSeleccionados.length} ${
+                    alumnosSeleccionados.length === 1
+                      ? "alumno seleccionado"
+                      : "alumnos seleccionados"
+                  }`
             }
           </Autocomplete.Value>
 
@@ -62,13 +75,10 @@ export function SelectorAlumnoRutina({
 
         <Autocomplete.Popover>
           <Autocomplete.Filter filter={contains}>
-            <SearchField aria-label="Buscar alumnos">
+            <SearchField aria-label="Buscar alumnos por nombre, apellido o DNI">
               <SearchField.Group>
                 <SearchField.SearchIcon />
-                <SearchField.Input
-                  placeholder="Buscar alumno..."
-                  aria-label="Buscar alumno"
-                />
+                <SearchField.Input placeholder="Buscar alumno..." />
               </SearchField.Group>
             </SearchField>
 

@@ -15,7 +15,7 @@ import { rutinasService } from "../../services/rutinasService";
 import { usuariosService } from "../../services/usuariosService";
 
 const valoresIniciales = {
-  alumnoId: "",
+  alumnoIds: [],
   nombre: "",
   ejercicios: [],
 };
@@ -134,13 +134,21 @@ export function CrearRutinaModal({ isOpen, onOpenChange }) {
   const mutation = useMutation({
     mutationFn: (data) => rutinasService.crearRutina(data),
 
-    onSuccess: async (rutinaCreada) => {
+    onSuccess: async (rutinasCreadas) => {
       await queryClient.invalidateQueries({
         queryKey: ["rutinas"],
       });
 
-      toast.success("Rutina creada", {
-        description: `Se creó correctamente la rutina "${rutinaCreada.nombre}" para ${rutinaCreada.alumnoNombre} ${rutinaCreada.alumnoApellido}.`,
+      const cantidad = rutinasCreadas.length;
+      const primeraRutina = rutinasCreadas[0];
+
+      const descripcion =
+        cantidad === 1
+          ? `Se creó correctamente la rutina "${primeraRutina.nombre}" para ${primeraRutina.alumnoNombre} ${primeraRutina.alumnoApellido}.`
+          : `Se crearon correctamente ${cantidad} rutinas independientes con el nombre "${primeraRutina.nombre}".`;
+
+      toast.success(cantidad === 1 ? "Rutina creada" : "Rutinas creadas", {
+        description: descripcion,
       });
 
       cambiarEstadoModal(false);
@@ -253,6 +261,7 @@ export function CrearRutinaModal({ isOpen, onOpenChange }) {
                       className="mt-1 text-sm text-hierro-400"
                     >
                       Completá los datos y agregá los ejercicios de la rutina.
+                      Podés asignarla a uno o más alumnos.
                     </p>
                   </div>
                 </div>
@@ -265,7 +274,7 @@ export function CrearRutinaModal({ isOpen, onOpenChange }) {
                   </h3>
 
                   <Controller
-                    name="alumnoId"
+                    name="alumnoIds"
                     control={control}
                     render={({ field }) => (
                       <SelectorAlumnoRutina
@@ -273,7 +282,7 @@ export function CrearRutinaModal({ isOpen, onOpenChange }) {
                         value={field.value}
                         onChange={field.onChange}
                         onBlur={field.onBlur}
-                        error={errors.alumnoId?.message}
+                        error={errors.alumnoIds?.message}
                         isPending={alumnosPendientes}
                         isError={alumnosError}
                         isDisabled={mutation.isPending}
@@ -391,9 +400,9 @@ export function CrearRutinaModal({ isOpen, onOpenChange }) {
                       </p>
 
                       <p className="mt-1 text-xs leading-relaxed text-hierro-300">
-                        La nueva rutina se creará como activa. Si el alumno ya
-                        tiene otra rutina activa, esta última pasará
-                        automáticamente a inactiva.
+                        La rutina se creará como activa para cada alumno
+                        seleccionado. Si alguno ya tiene otra rutina activa,
+                        esta última pasará automáticamente a inactiva.
                       </p>
                     </div>
                   </div>

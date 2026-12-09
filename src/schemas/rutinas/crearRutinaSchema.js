@@ -63,7 +63,9 @@ const ejercicioRutinaSchema = z.object({
 });
 
 export const crearRutinaSchema = z.object({
-  alumnoId: idPositivoSchema("Seleccioná un alumno."),
+  alumnoIds: z
+    .array(idPositivoSchema("El alumno seleccionado no es válido."))
+    .min(1, "Seleccioná al menos un alumno."),
 
   nombre: z
     .string()
