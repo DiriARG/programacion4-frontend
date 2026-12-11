@@ -80,7 +80,8 @@ export function PaginaFichasMedicas() {
   const aplicarFiltros = (evento) => {
     evento.preventDefault();
 
-    const { fechaVencimientoDesde, fechaVencimientoHasta } = filtrosFormulario;
+    const { fechaVencimientoDesde, fechaVencimientoHasta, alumno } =
+      filtrosFormulario;
 
     if (
       fechaVencimientoDesde &&
@@ -97,7 +98,7 @@ export function PaginaFichasMedicas() {
 
     setFiltrosAplicados({
       ...filtrosFormulario,
-      alumno: filtrosFormulario.alumno.trim(),
+      alumno: alumno.trim(),
     });
 
     setPaginaActual(0);

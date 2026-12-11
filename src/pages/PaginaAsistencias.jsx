@@ -54,7 +54,7 @@ export function PaginaAsistencias() {
       rol === "PROFESOR"
         ? turnosService.consultarTurnosProfesor
         : () => turnosService.consultarTurnos({ page: 0, size: 100 }),
-    // Solo se necesita consultar los turnos cuando se selecciona esa modalidad.    
+    // Solo se necesita consultar los turnos cuando se selecciona esa modalidad.
     enabled: rolPermitido && filtrosFormulario.modalidad === "CON_TURNO",
   });
 
@@ -103,11 +103,10 @@ export function PaginaAsistencias() {
     // Evitar que la página se recargue.
     evento.preventDefault();
 
-    if (
-      filtrosFormulario.fechaDesde &&
-      filtrosFormulario.fechaHasta &&
-      filtrosFormulario.fechaDesde > filtrosFormulario.fechaHasta
-    ) {
+    const { fechaDesde, fechaHasta, alumno, modalidad, turnoId } =
+      filtrosFormulario;
+
+    if (fechaDesde && fechaHasta && fechaDesde > fechaHasta) {
       toast.error("Rango de fechas inválido", {
         description: "La fecha desde no puede ser posterior a la fecha hasta.",
       });
@@ -118,12 +117,9 @@ export function PaginaAsistencias() {
     setFiltrosAplicados({
       // Copia los filtros actuales del formulario.
       ...filtrosFormulario,
-      alumno: filtrosFormulario.alumno.trim(),
+      alumno: alumno.trim(),
       // Envía el turno solo cuando se filtra por una modalidad con turno.
-      turnoId:
-        filtrosFormulario.modalidad === "CON_TURNO"
-          ? filtrosFormulario.turnoId
-          : "",
+      turnoId: modalidad === "CON_TURNO" ? turnoId : "",
     });
 
     setPaginaActual(0);
