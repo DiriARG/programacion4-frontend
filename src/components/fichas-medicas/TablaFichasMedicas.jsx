@@ -9,6 +9,63 @@ import {
 import { IconDotsVertical, IconEye, IconRefresh } from "@tabler/icons-react";
 import { formatearFecha } from "../../utils/formatearDiaYHora";
 import { TextoExpandible } from "../comunes/TextoExpandible";
+import { esFechaCalendarioValida } from "../../utils/validacionesFecha";
+
+// Anticipación con la que se advierte que una ficha está por vencer.
+const DIAS_AVISO_VENCIMIENTO = 30;
+const MILISEGUNDOS_POR_DIA = 24 * 60 * 60 * 1000;
+
+const calcularDiasRestantes = (fechaVencimiento) => {
+  if (!esFechaCalendarioValida(fechaVencimiento)) {
+    return null;
+  }
+
+  const [anio, mes, dia] = fechaVencimiento.split("-").map(Number);
+
+  /* Devuelve un número (timestamp en milisegundos transcurridos desde el 1 de enero de 1970 hasta la fecha indicada) correspondiente a las 00:00:00 UTC (Tiempo Universal Coordinado) del día.
+  Ej: anio: 2026, mes: 12, dia: 25 devuelve 1798156800000 (cantidad de milisegundos desde 1970). */
+  const vencimientoUTC = Date.UTC(anio, mes - 1, dia);
+
+  /* 1: Se obtiene la fecha actual de la zona horaria local (ej arg UTC-3).
+  2: Con hoy.getFullYear(), hoy.getMonth() y hoy.getDate() se extrae qué día de calendario es hoy en la zona horaria local.
+  3: Luego esos tres datos se pasan a Date.UTC(...) para obtener también las 00:00:00 UTC del día de hoy. 
+  Así ambos valores (vencimientoUTC y hoyUTC) representan la medianoche en la misma escala UTC y no se mezclan horas ni minutos al realizar la comparación. */
+  const hoy = new Date();
+  const hoyUTC = Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+
+  /* Ej (hoy 13/12/2026 y vencimiento 25/12/2026):
+  1: vencimientoUTC - hoyUTC: 1798156800000 - 1797120000000 = 1036800000 milisegundos.
+  2: 1036800000 / 86400000 (MILISEGUNDOS_POR_DIA) = 12.
+  3: Se redondea con "Math.round(12)" y da 12 que son los días restantes.*/
+  return Math.round((vencimientoUTC - hoyUTC) / MILISEGUNDOS_POR_DIA);
+};
+
+const obtenerEstadoVisual = (ficha) => {
+  if (ficha.estado === "VENCIDA") {
+    return {
+      etiqueta: "Vencida",
+      color: "danger",
+    };
+  }
+
+  const diasRestantes = calcularDiasRestantes(ficha.fechaVencimiento);
+
+  if (
+    diasRestantes !== null &&
+    diasRestantes >= 0 &&
+    diasRestantes <= DIAS_AVISO_VENCIMIENTO
+  ) {
+    return {
+      etiqueta: "Por vencer",
+      color: "warning",
+    };
+  }
+
+  return {
+    etiqueta: "Vigente",
+    color: "success",
+  };
+};
 
 export function TablaFichasMedicas({
   fichasMedicas = [],
@@ -49,6 +106,7 @@ export function TablaFichasMedicas({
             )}
           >
             {(ficha) => {
+              const estadoVisual = obtenerEstadoVisual(ficha);
               return (
                 <Table.Row id={ficha.id}>
                   <Table.Cell>
@@ -75,13 +133,8 @@ export function TablaFichasMedicas({
                         {formatearFecha(ficha.fechaVencimiento)}
                       </p>
 
-                      <Chip
-                        variant="soft"
-                        color={
-                          ficha.estado === "VIGENTE" ? "success" : "danger"
-                        }
-                      >
-                        {ficha.estado === "VIGENTE" ? "Vigente" : "Vencida"}
+                      <Chip variant="soft" color={estadoVisual.color}>
+                        {estadoVisual.etiqueta}
                       </Chip>
                     </div>
                   </Table.Cell>
