@@ -1,11 +1,5 @@
 import { api } from "./api";
-
-const crearParametrosConsulta = (filtros = {}) =>
-  Object.fromEntries(
-    Object.entries(filtros).filter(
-      ([, valor]) => valor !== "" && valor !== null && valor !== undefined,
-    ),
-  );
+import { crearParametrosConsulta } from "../utils/crearParametrosConsulta";
 
 export const planesService = {
   planesActivos: () => api.get("/api/planes/activos").then((res) => res.data),

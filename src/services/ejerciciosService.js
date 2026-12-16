@@ -1,12 +1,6 @@
 import { toFormData } from "axios";
 import { api } from "./api";
-
-const crearParametrosConsulta = (filtros = {}) =>
-  Object.fromEntries(
-    Object.entries(filtros).filter(
-      ([, valor]) => valor !== "" && valor !== null && valor !== undefined,
-    ),
-  );
+import { crearParametrosConsulta } from "../utils/crearParametrosConsulta";
 
 export const ejerciciosService = {
   consultarEjercicios: (filtros) =>
