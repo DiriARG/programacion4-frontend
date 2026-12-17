@@ -32,7 +32,7 @@ const obtenerValoresIniciales = () => {
   const ahora = new Date();
 
   const anio = ahora.getFullYear();
-  // padStart(2, "0") asegura que tenga al menos dos caracteres y agrega un 0 a la izquierda cuando tiene un solo dígito (ej: 3 --> 03) así respeta el formato YYY-MM-DD.
+  // padStart(2, "0") asegura que tenga al menos dos caracteres y agrega un 0 a la izquierda cuando tiene un solo dígito (ej: 3 --> 03) así respeta el formato YYYY-MM-DD.
   const mes = String(ahora.getMonth() + 1).padStart(2, "0");
   const dia = String(ahora.getDate()).padStart(2, "0");
   const horas = String(ahora.getHours()).padStart(2, "0");

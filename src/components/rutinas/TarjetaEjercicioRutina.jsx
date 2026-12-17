@@ -9,7 +9,6 @@ export function TarjetaEjercicioRutina({
   indice,
   ejercicio,
   orden,
-  register,
   control,
   errores,
   onMoverArriba,
@@ -127,63 +126,51 @@ export function TarjetaEjercicioRutina({
           )}
         />
 
-        <SelectDiaSemana
-          indice={indice}
+        <Controller
+          name={`ejercicios.${indice}.diaSemana`}
           control={control}
-          error={errores?.diaSemana?.message}
-          isDisabled={isDisabled}
+          render={({ field }) => (
+            <Select
+              className="w-full"
+              variant="secondary"
+              placeholder="Seleccioná un día"
+              name={field.name}
+              value={field.value || null}
+              onChange={(valor) => field.onChange(valor ?? "")}
+              onBlur={field.onBlur}
+              isRequired
+              isInvalid={Boolean(errores?.diaSemana)}
+              isDisabled={isDisabled}
+            >
+              <Label className="font-titulos text-xs tracking-[0.2em] text-hierro-200 uppercase">
+                Día
+              </Label>
+
+              <Select.Trigger>
+                <Select.Value />
+                <Select.Indicator />
+              </Select.Trigger>
+
+              <Select.Popover>
+                <ListBox>
+                  {Object.entries(nombresDias).map(([valor, nombre]) => (
+                    <ListBox.Item key={valor} id={valor} textValue={nombre}>
+                      {nombre}
+                    </ListBox.Item>
+                  ))}
+                </ListBox>
+              </Select.Popover>
+
+              {errores?.diaSemana ? (
+                <p role="alert" className="text-sm text-danger">
+                  {errores.diaSemana.message}
+                </p>
+              ) : null}
+            </Select>
+          )}
         />
       </div>
     </div>
-  );
-}
-
-// Componente auxiliar para conectar el Select de HeroUI con React Hook Form.
-function SelectDiaSemana({ indice, control, error, isDisabled }) {
-  return (
-    <Controller
-      name={`ejercicios.${indice}.diaSemana`}
-      control={control}
-      render={({ field }) => (
-        <Select
-          className="w-full"
-          variant="secondary"
-          placeholder="Seleccioná un día"
-          name={field.name}
-          value={field.value || null}
-          onChange={(valor) => field.onChange(valor ?? "")}
-          onBlur={field.onBlur}
-          isRequired
-          isInvalid={Boolean(error)}
-          isDisabled={isDisabled}
-        >
-          <Label className="font-titulos text-xs tracking-[0.2em] text-hierro-200 uppercase">
-            Día
-          </Label>
-
-          <Select.Trigger>
-            <Select.Value />
-            <Select.Indicator />
-          </Select.Trigger>
-
-          <Select.Popover>
-            <ListBox>
-              {Object.entries(nombresDias).map(([valor, nombre]) => (
-                <ListBox.Item key={valor} id={valor} textValue={nombre}>
-                  {nombre}
-                </ListBox.Item>
-              ))}
-            </ListBox>
-          </Select.Popover>
-
-          {error ? (
-            <p role="alert" className="text-sm text-danger">
-              {error}
-            </p>
-          ) : null}
-        </Select>
-      )}
-    />
   );
 }
 

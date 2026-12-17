@@ -370,7 +370,6 @@ export function CrearRutinaModal({ isOpen, onOpenChange }) {
                                 ejerciciosFormulario,
                                 indice,
                               )}
-                              register={register}
                               control={control}
                               errores={errors.ejercicios?.[indice]}
                               puedeMoverArriba={indice > 0}

@@ -77,7 +77,6 @@ export function ModificarRutinaModal({ isOpen, onOpenChange, rutina }) {
   const rutinaInicializadaId = useRef(null);
 
   const {
-    register,
     handleSubmit,
     reset,
     clearErrors,
@@ -431,7 +430,6 @@ export function ModificarRutinaModal({ isOpen, onOpenChange, rutina }) {
                                     ejerciciosFormulario,
                                     indice,
                                   )}
-                                  register={register}
                                   control={control}
                                   errores={errors.ejercicios?.[indice]}
                                   puedeMoverArriba={indice > 0}
