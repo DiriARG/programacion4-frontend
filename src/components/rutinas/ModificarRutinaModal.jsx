@@ -12,6 +12,7 @@ import { TarjetaEjercicioRutina } from "./TarjetaEjercicioRutina";
 import { modificarRutinaSchema } from "../../schemas/rutinas/modificarRutinaSchema";
 import { rutinasService } from "../../services/rutinasService";
 import { ejerciciosService } from "../../services/ejerciciosService";
+import { calcularOrdenEnDia } from "../../utils/rutinas";
 
 const valoresIniciales = {
   nombre: "",
@@ -33,18 +34,6 @@ const obtenerValoresIniciales = (rutina) => ({
     grupoMuscular: ejercicio.grupoMuscular,
   })),
 });
-
-const calcularOrdenEnDia = (ejercicios, indice) => {
-  const diaSemana = ejercicios[indice]?.diaSemana;
-
-  if (!diaSemana) {
-    return null;
-  }
-
-  return ejercicios
-    .slice(0, indice + 1)
-    .filter((ejercicio) => ejercicio?.diaSemana === diaSemana).length;
-};
 
 const prepararRutinaParaEnviar = (data) => {
   const ultimoOrdenPorDia = {};
