@@ -19,7 +19,7 @@ export function PaginaRutinaAlumno() {
     refetch,
   } = useQuery({
     queryKey: ["rutinas", "actual"],
-    queryFn: () => rutinasService.consultarRutinaActual(),
+    queryFn: rutinasService.consultarRutinaActual,
     enabled: rol === "ALUMNO",
     retry: false,
     refetchOnWindowFocus: false,

@@ -62,7 +62,7 @@ export function CrearTurnoModal({ isOpen, onOpenChange }) {
   }, [isOpen, reset]);
 
   const mutation = useMutation({
-    mutationFn: (data) => turnosService.crearTurno(data),
+    mutationFn: turnosService.crearTurno,
 
     onSuccess: (turnoCreado) => {
       queryClient.invalidateQueries({
@@ -107,6 +107,8 @@ export function CrearTurnoModal({ isOpen, onOpenChange }) {
 
   const onSubmit = (data) => {
     clearErrors();
+    /* Acá se ejecuta la mutación (mutation) y se pasan los valores ingresados en el formulario (data) como argumento a mutationFn (turnosService.crearTurno), 
+    que los recibe para enviarlos al backend mediante una petición POST. */
     mutation.mutate(data);
   };
 

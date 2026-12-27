@@ -105,7 +105,7 @@ export function RegistrarAsistenciaModal({ isOpen, onOpenChange }) {
   }, [isOpen, reset]);
 
   const mutation = useMutation({
-    mutationFn: (data) => asistenciasService.registrarAsistencia(data),
+    mutationFn: asistenciasService.registrarAsistencia,
 
     onSuccess: async (asistenciasCreadas) => {
       queryClient.invalidateQueries({ queryKey: ["asistencias"] });

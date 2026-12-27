@@ -49,7 +49,7 @@ export function CrearPlanModal({ isOpen, onOpenChange }) {
   }, [isOpen, reset]);
 
   const mutation = useMutation({
-    mutationFn: (data) => planesService.crearPlan(data),
+    mutationFn: planesService.crearPlan,
 
     onSuccess: (planCreado) => {
       queryClient.invalidateQueries({

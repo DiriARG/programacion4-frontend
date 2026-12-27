@@ -115,7 +115,7 @@ export function CrearRutinaModal({ isOpen, onOpenChange }) {
   });
 
   const mutation = useMutation({
-    mutationFn: (data) => rutinasService.crearRutina(data),
+    mutationFn: rutinasService.crearRutina,
 
     onSuccess: async (rutinasCreadas) => {
       await queryClient.invalidateQueries({
