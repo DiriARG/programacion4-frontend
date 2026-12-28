@@ -2,7 +2,7 @@ import { Controller, useFieldArray, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button, Modal, Spinner } from "@heroui/react";
-import { IconDumbbell, IconInfoCircle } from "@tabler/icons-react";
+import { IconBarbell, IconDumbbell, IconInfoCircle } from "@tabler/icons-react";
 import { toast } from "sonner";
 
 import { CampoFormulario } from "../comunes/CampoFormulario";
@@ -228,7 +228,7 @@ export function CrearRutinaModal({ isOpen, onOpenChange }) {
               <Modal.Header className="border-b border-hierro-800">
                 <div className="flex items-center gap-3">
                   <Modal.Icon className="text-azul-500">
-                    <IconDumbbell size={24} />
+                    <IconBarbell size={24} />
                   </Modal.Icon>
 
                   <div>
