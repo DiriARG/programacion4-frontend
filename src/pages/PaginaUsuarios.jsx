@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Button, Label, ListBox, Select, Spinner } from "@heroui/react";
+import { Button, Label, ListBox, Select, Spinner, Tabs } from "@heroui/react";
 import {
   IconArrowLeft,
   IconFilter,
@@ -8,7 +8,7 @@ import {
   IconSearch,
   IconUserPlus,
 } from "@tabler/icons-react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 import { CampoFormulario } from "../components/comunes/CampoFormulario";
 import { TablaUsuarios } from "../components/usuarios/TablaUsuarios";
@@ -17,6 +17,7 @@ import { ModificarUsuarioModal } from "../components/usuarios/ModificarUsuarioMo
 import { CambioEstadoUsuarioModal } from "../components/usuarios/CambioEstadoUsuarioModal";
 import { configuracionUsuarios } from "../utils/configuracionUsuarios";
 import { PaginaNoEncontrada } from "./NoEncontrado";
+import { useAutenticacion } from "../context/AutenticacionContext";
 
 const usuariosPorPagina = 10;
 
@@ -25,7 +26,22 @@ const filtrosIniciales = {
   estado: "TODOS",
 };
 
+const rutasPorTipoUsuario = {
+  alumnos: "/usuarios/alumnos",
+  profesores: "/usuarios/profesores",
+  "admin-gestion": "/usuarios/admin-gestion",
+};
+
+/* Con key se reinician los estados locales al cambiar el tipo de usuario, o sea, al entrar a "Usuarios" (como ADMIN_GENERAL):
+<ContenidoPaginaUsuarios key="alumnos" tipo="alumnos" />
+Al navegar a profesores:
+<ContenidoPaginaUsuarios key="profesores" tipo="profesores" />
+Al cambiar la key, React reinicia el componente, limpiando los filtros.*/
 export function PaginaUsuarios({ tipo }) {
+  return <ContenidoPaginaUsuarios key={tipo} tipo={tipo} />;
+}
+
+function ContenidoPaginaUsuarios({ tipo }) {
   const [crearUsuarioModalAbierto, setCrearUsuarioModalAbierto] =
     useState(false);
   const [usuarioSeleccionado, setUsuarioSeleccionado] = useState(null);
@@ -34,6 +50,9 @@ export function PaginaUsuarios({ tipo }) {
   const [filtrosFormulario, setFiltrosFormulario] = useState(filtrosIniciales);
   const [filtrosAplicados, setFiltrosAplicados] = useState(filtrosIniciales);
   const [paginaActual, setPaginaActual] = useState(0);
+
+  const { rol } = useAutenticacion();
+  const navigate = useNavigate();
 
   const configuracion = configuracionUsuarios[tipo];
 
@@ -108,6 +127,15 @@ export function PaginaUsuarios({ tipo }) {
     setPaginaActual(0);
   };
 
+  // Recibe el tipo de usuario seleccionado en Tabs (onSelectionChange) y navega a su ruta correspondiente.
+  const navegarATipoUsuario = (tipoUsuario) => {
+    const ruta = rutasPorTipoUsuario[tipoUsuario];
+
+    if (ruta) {
+      navigate(ruta);
+    }
+  };
+
   return (
     <main className="min-h-screen bg-hierro-950 pt-10 pb-16">
       <section className="py-12 sm:py-16">
@@ -125,7 +153,47 @@ export function PaginaUsuarios({ tipo }) {
             <div>
               <p className="etiqueta text-azul-500">Gestión de usuarios</p>
 
-              <h1 className="heading-xl mt-3 text-hueso">
+              {rol === "ADMIN_GENERAL" && (
+                <Tabs
+                  className="mt-5 w-full"
+                  variant="secondary"
+                  selectedKey={tipo}
+                  onSelectionChange={navegarATipoUsuario}
+                >
+                  <Tabs.ListContainer>
+                    <Tabs.List
+                      aria-label="Secciones de usuarios"
+                      className="justify-start"
+                    >
+                      <Tabs.Tab
+                        id="alumnos"
+                        className="font-titulos text-xs tracking-[0.12em] uppercase"
+                      >
+                        Alumnos
+                        <Tabs.Indicator />
+                      </Tabs.Tab>
+
+                      <Tabs.Tab
+                        id="profesores"
+                        className="font-titulos text-xs tracking-[0.12em] uppercase"
+                      >
+                        Profesores
+                        <Tabs.Indicator />
+                      </Tabs.Tab>
+
+                      <Tabs.Tab
+                        id="admin-gestion"
+                        className="font-titulos text-xs tracking-[0.12em] uppercase"
+                      >
+                        Administradores de gestión
+                        <Tabs.Indicator />
+                      </Tabs.Tab>
+                    </Tabs.List>
+                  </Tabs.ListContainer>
+                </Tabs>
+              )}
+
+              <h1 className="heading-xl mt-6 text-hueso">
                 {configuracion.titulo}
               </h1>
 

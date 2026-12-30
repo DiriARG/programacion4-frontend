@@ -49,19 +49,9 @@ export const menuPorRol = {
   ADMIN_GENERAL: [
     { clave: "perfil", etiqueta: "Mi perfil" },
     {
-      clave: "alumnos",
-      etiqueta: "Alumnos",
+      clave: "usuarios",
+      etiqueta: "Usuarios",
       ruta: "/usuarios/alumnos",
-    },
-    {
-      clave: "profesores",
-      etiqueta: "Profesores",
-      ruta: "/usuarios/profesores",
-    },
-    {
-      clave: "admin-gestion",
-      etiqueta: "Administradores de gestión",
-      ruta: "/usuarios/admin-gestion",
     },
     {
       clave: "planes",
