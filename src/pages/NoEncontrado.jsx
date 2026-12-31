@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { buttonVariants } from "@heroui/react";
 
 export function PaginaNoEncontrada() {
   return (
@@ -21,7 +22,10 @@ export function PaginaNoEncontrada() {
         <div className="mt-8">
           <Link
             to="/"
-            className="inline-flex items-center justify-center border border-azul-600 bg-azul-600 px-6 py-3 font-titulos text-sm tracking-[0.2em] text-hueso uppercase transition-colors hover:bg-azul-700"
+            className={buttonVariants({
+              variant: "primary",
+              size: "lg",
+            })}
           >
             Volver al inicio
           </Link>
@@ -30,3 +34,5 @@ export function PaginaNoEncontrada() {
     </div>
   );
 }
+
+export default PaginaNoEncontrada;
